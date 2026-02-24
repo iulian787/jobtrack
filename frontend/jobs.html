@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker - Jobs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="jobs">
+  <header>
+    <h1>Jobs</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="job_detail.html">Add Job</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <div class="actions">
+        <a class="button-link" href="job_detail.html">Add New Job</a>
+      </div>
+
+      <div class="filters">
+        <div class="filter-item">
+          <label for="search-input">Search (company or title)</label>
+          <input id="search-input" type="text" placeholder="Search..." />
+        </div>
+        <div class="filter-item">
+          <label for="status-filter">Status</label>
+          <select id="status-filter">
+            <option value="">All</option>
+            <option value="Applied">Applied</option>
+            <option value="Phone">Phone</option>
+            <option value="Onsite">Onsite</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="sort-filter">Sort</label>
+          <select id="sort-filter">
+            <option value="updated">Updated (newest)</option>
+            <option value="applied">Applied date</option>
+            <option value="company">Company A→Z</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="mock-toggle">Mock API</label>
+          <select id="mock-toggle">
+            <option value="off">Use localStorage</option>
+            <option value="on">Fetch (mocked)</option>
+          </select>
+          <div class="small-note">Fetch is simulated; localStorage remains the source of truth.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Title</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Applied Date</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" style="display:none;">No jobs yet. Add one to start tracking.</div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    Tip: Use filters to focus on the next steps in your search.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker - Job Detail</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="job-detail">
+  <header>
+    <h1 id="form-title">Add Job</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="job_detail.html">Add Job</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <form id="job-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="company">Company *</label>
+            <input id="company" name="company" type="text" required />
+            <div class="error" id="company-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="title">Title *</label>
+            <input id="title" name="title" type="text" required />
+            <div class="error" id="title-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input id="location" name="location" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Applied">Applied</option>
+              <option value="Phone">Phone</option>
+              <option value="Onsite">Onsite</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="appliedDate">Applied Date</label>
+            <input id="appliedDate" name="appliedDate" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn">Save</button>
+          <button type="button" class="secondary" id="cancel-btn">Cancel</button>
+          <button type="button" class="danger" id="delete-btn" style="display:none;">Delete</button>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Fields marked with * are required.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Tracker - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <header>
+    <h1>Job Tracker</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="job_detail.html">Add Job</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">Summary</h2>
+      <div class="cards" id="summary-cards">
+        <div class="card"><div class="label">Total</div><div class="value" id="count-total">0</div></div>
+        <div class="card"><div class="label">Applied</div><div class="value" id="count-applied">0</div></div>
+        <div class="card"><div class="label">Phone</div><div class="value" id="count-phone">0</div></div>
+        <div class="card"><div class="label">Onsite</div><div class="value" id="count-onsite">0</div></div>
+        <div class="card"><div class="label">Offer</div><div class="value" id="count-offer">0</div></div>
+        <div class="card"><div class="label">Rejected</div><div class="value" id="count-rejected">0</div></div>
+      </div>
+
+      <div class="actions">
+        <a class="button-link" href="jobs.html">View Jobs</a>
+        <a class="button-link secondary" href="job_detail.html">Add New Job</a>
+      </div>
+    </section>
+
+    <section style="margin-top: 24px;">
+      <h2 class="section-title">Recent Updates</h2>
+      <ul id="recent-updates"></ul>
+      <div id="recent-empty" class="empty-state" style="display:none;">No jobs yet. Add a job to get started.</div>
+    </section>
+
+    <section class="dev-tools">
+      <h2 class="section-title">Dev Tools</h2>
+      <div class="actions">
+        <button type="button" id="seed-data">Seed Sample Data</button>
+        <button type="button" class="secondary" id="clear-data">Clear All Data</button>
+      </div>
+      <div class="small-note">Use these tools to reset localStorage while learning.</div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    Built with HTML, CSS, and JavaScript. Data stays in your browser.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
